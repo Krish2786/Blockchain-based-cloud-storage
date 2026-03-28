@@ -1,0 +1,230 @@
+.display-section {
+    margin-top: 8px;
+}
+
+/* Display Tabs */
+.display-tabs {
+    display: flex;
+    gap: 4px;
+    background: #f3f4f6;
+    border-radius: 10px;
+    padding: 4px;
+    max-width: 520px;
+    margin: 0 auto 20px;
+}
+
+.display-tab {
+    flex: 1;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #6b7280;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.display-tab:hover {
+    color: #1f2937;
+}
+
+.display-tab.active {
+    background: #ffffff;
+    color: #6366f1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.tab-action-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto 24px;
+    padding: 0 !important;
+}
+
+.address {
+    flex: 1;
+    height: 44px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 0 16px;
+    font-size: 0.85rem;
+    color: #1f2937;
+    background: #ffffff;
+    outline: none;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.address::placeholder {
+    color: #b0b5c0;
+}
+
+.address:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.get-btn {
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0 24px;
+    height: 44px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.get-btn:hover {
+    background: #4f46e5;
+}
+
+.get-btn:disabled {
+    background: #c7c8e0;
+    cursor: not-allowed;
+}
+
+/* File list table */
+.file-list-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    max-width: 700px;
+    margin: 0 auto;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.file-list-header {
+    display: grid;
+    grid-template-columns: 48px 1fr 1fr 160px;
+    align-items: center;
+    padding: 12px 20px !important;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.file-list-row {
+    display: grid;
+    grid-template-columns: 48px 1fr 1fr 160px;
+    align-items: center;
+    padding: 14px 20px !important;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background 0.15s ease;
+}
+
+.file-list-row:last-child {
+    border-bottom: none;
+}
+
+.file-list-row:hover {
+    background: #f8f9ff;
+}
+
+.fl-num {
+    color: #9ca3af;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.fl-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1f2937;
+    text-align: left;
+}
+
+.fl-hash {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    text-align: left;
+}
+
+.fl-view-btn {
+    display: inline-block;
+    background: #eef2ff;
+    color: #6366f1;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.fl-view-btn:hover {
+    background: #6366f1;
+    color: white;
+}
+
+.fl-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 !important;
+}
+
+.fl-delete-btn {
+    display: inline-block;
+    background: #fef2f2;
+    color: #ef4444;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.fl-delete-btn:hover {
+    background: #ef4444;
+    color: white;
+}
+
+input[type="text"]:focus {
+    border-color: #6366f1;
+}
+
+/* Shared Group */
+.shared-group {
+    margin-bottom: 24px;
+}
+
+.shared-group-header {
+    max-width: 700px;
+    margin: 0 auto 8px;
+    padding: 8px 16px;
+    background: #eef2ff;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #6366f1;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
