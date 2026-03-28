@@ -1,0 +1,244 @@
+================================================================================
+                       Block-Box - Decentralized File Storage
+                              How It Works & Run Guide
+================================================================================
+
+
+WHAT IS BLOCK-BOX?
+--------------------------------------------------------------------------------
+Block-Box is a decentralized file storage application built on Ethereum blockchain
+with user authentication. It allows users to register, verify their account,
+log in, and then upload files to IPFS (via Pinata) with file references stored
+on a smart contract deployed on a local Hardhat blockchain.
+
+Users can:
+  - Register an account with email verification
+  - Log in with their credentials
+  - Upload files to IPFS and record them on the blockchain
+  - Name, view, and delete their uploaded files
+  - Share access to their files with other Ethereum addresses
+  - Revoke access from shared addresses
+  - View and edit their user profile
+
+
+HOW THE SYSTEM WORKS
+--------------------------------------------------------------------------------
+
+1. USER AUTHENTICATION (PHP + SQLite)
+   - PHP backend runs on localhost:8000
+   - User data stored in SQLite database (server/blockbox.db)
+   - Registration with email verification (6-digit code)
+   - Login with token-based authentication
+   - Profile management (username, wallet address)
+
+2. SMART CONTRACT (Upload.sol)
+   - Written in Solidity, deployed on a local Hardhat Ethereum node
+   - Stores IPFS file hashes mapped to user wallet addresses
+   - Has access control: only the owner or approved addresses can view files
+   - Functions:
+       * add()      - Stores a new file hash for a user
+       * remove()   - Deletes a file by index
+       * display()  - Returns all file hashes for a user (with access check)
+       * allow()    - Grants another address permission to view your files
+       * disallow() - Revokes viewing permission from an address
+
+3. IPFS / PINATA
+   - Files are NOT stored on the blockchain (too expensive)
+   - Files are uploaded to IPFS via Pinata's pinning service
+   - Only the IPFS hash (content address) is stored on the blockchain
+   - Anyone with the hash can retrieve the file from IPFS
+
+4. REACT FRONTEND (client/)
+   - Login/Register screens with email verification
+   - Connects to your wallet (MetaMask or Rabby) via window.ethereum
+   - Lets you select a file, name it, and upload it
+   - Calls the smart contract to store/retrieve file references
+   - Displays your files in a clean list with View/Delete buttons
+   - User profile panel accessible from the top-right avatar
+
+5. HARDHAT (Local Blockchain)
+   - Runs a local Ethereum node on your machine (http://127.0.0.1:8545)
+   - Provides test accounts with 10,000 ETH each (fake/test ETH)
+   - Chain ID: 1337
+
+
+PREREQUISITES
+--------------------------------------------------------------------------------
+  - Node.js installed (v16 or v18 recommended)
+  - PHP installed (v8.0+ with SQLite extension enabled)
+  - A browser wallet extension: MetaMask or Rabby Wallet
+  - The wallet must have the Hardhat Local network configured:
+      * Network Name:    Hardhat Local
+      * RPC URL:         http://127.0.0.1:8545
+      * Chain ID:        1337
+      * Currency Symbol: ETH
+  - A Hardhat test account private key imported into the wallet:
+      Default Account #0 Private Key:
+      0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+
+
+================================================================================
+              STEPS TO RUN THE APP (follow these every time)
+================================================================================
+
+
+STEP 1: Start the Hardhat Local Blockchain
+--------------------------------------------------------------------------------
+  Open a terminal and run:
+
+    cd e:\Blockchain
+    npx hardhat node
+
+  Keep this terminal OPEN. It runs the local blockchain.
+  You will see a list of test accounts with private keys printed.
+
+
+STEP 2: Deploy the Smart Contract
+--------------------------------------------------------------------------------
+  Open a SECOND terminal and run:
+
+    cd e:\Blockchain
+    npx hardhat run scripts/deploy.js --network localhost
+
+  You will see output like:
+    "Library deployed to: 0x5FbDB2315678afecb367f032d93F642f64180aa3"
+
+  NOTE: If the address printed is different from what is in
+        client/src/App.js (line ~42), update it in App.js:
+
+        let contractAddress = "0x<YOUR_DEPLOYED_ADDRESS>";
+
+
+STEP 3: Start the PHP Backend Server
+--------------------------------------------------------------------------------
+  Open a THIRD terminal and run:
+
+    cd e:\Blockchain\server
+    php -S localhost:8000
+
+  Keep this terminal OPEN. It runs the authentication API.
+  The SQLite database (blockbox.db) is created automatically.
+
+
+STEP 4: Start the React Frontend
+--------------------------------------------------------------------------------
+  Open a FOURTH terminal and run:
+
+    cd e:\Blockchain\client
+    npm start
+
+  This will open http://localhost:3000 (or 3001) in your browser.
+
+
+STEP 5: Register & Log In
+--------------------------------------------------------------------------------
+  1. On the login page, click "Sign Up"
+  2. Enter a username, email, and password (min 6 chars)
+  3. Click "Create Account"
+  4. A 6-digit verification code will be shown (in production this
+     would be sent via email)
+  5. Enter the code on the verification screen
+  6. Go back to Sign In and log in with your email and password
+
+
+STEP 6: Connect Your Wallet
+--------------------------------------------------------------------------------
+  1. After login, your wallet (MetaMask/Rabby) will prompt to connect
+  2. Make sure the wallet is set to "Hardhat Local" network
+  3. Click Approve/Connect
+  4. Your account address and username should appear on the page
+
+
+STEP 7: Using the App
+--------------------------------------------------------------------------------
+
+  UPLOAD A FILE:
+    1. Click "Choose File" and select any file from your computer
+    2. Enter a name for the file in the "File Name" field
+    3. Click "Upload & Save"
+    4. Approve the transaction in your wallet
+    5. Wait for confirmation
+
+  VIEW YOUR FILES:
+    1. Leave the address field empty (or enter your own address)
+    2. Click "Get Files"
+    3. Your files appear in a list with View/Delete buttons
+
+  DELETE A FILE:
+    1. Click "Delete" next to a file
+    2. Confirm the deletion
+    3. Approve the transaction in your wallet
+
+  SHARE ACCESS:
+    1. Click the "Share" button (top-left)
+    2. Enter the Ethereum address you want to share with
+    3. Click "Share" to grant them viewing permission
+
+  VIEW YOUR PROFILE:
+    1. Click the avatar bubble (top-right)
+    2. View your username, email, wallet address, and join date
+    3. Click "Edit Profile" to change username or password
+    4. Click "Sign Out" to log out
+
+
+STOPPING THE APP
+--------------------------------------------------------------------------------
+  - Press Ctrl+C in each of the four terminal windows
+  - Close the browser tab
+
+
+COMMON ISSUES
+--------------------------------------------------------------------------------
+
+  "Failed to fetch"
+    -> The PHP backend server is not running. Start it (Step 3).
+
+  "Gas balance is not enough"
+    -> Your wallet is on the wrong network. Switch to Hardhat Local.
+
+  "You don't have access"
+    -> You are trying to view files of an address that hasn't shared
+       access with you. Use your own address or leave the field empty.
+
+  "Nonce too high" error in wallet
+    -> Reset your wallet account (Settings > Advanced > Reset Account)
+       This happens when you restart the Hardhat node.
+
+  Contract address mismatch
+    -> After restarting Hardhat node, you must redeploy the contract
+       (Step 2) and update the address in App.js if it changed.
+
+  Page shows "Wallet not connected"
+    -> Make sure your wallet is unlocked and on Hardhat Local network.
+       Refresh the page.
+
+
+PROJECT STRUCTURE
+--------------------------------------------------------------------------------
+  e:\Blockchain\
+  ├── contracts\Upload.sol        -- Smart contract (Solidity)
+  ├── scripts\deploy.js           -- Deployment script
+  ├── hardhat.config.js           -- Hardhat configuration
+  ├── server\                     -- PHP backend (authentication)
+  │   ├── config.php              -- Database config & helpers
+  │   ├── register.php            -- User registration endpoint
+  │   ├── verify.php              -- Email verification endpoint
+  │   ├── login.php               -- Login endpoint
+  │   ├── logout.php              -- Logout endpoint
+  │   ├── profile.php             -- Profile GET/PUT endpoint
+  │   ├── setup.sql               -- MySQL schema (reference only)
+  │   └── blockbox.db             -- SQLite database (auto-created)
+  ├── client\                     -- React frontend
+  │   ├── src\App.js              -- Main app component
+  │   ├── src\contexts\
+  │   │   └── AuthContext.js      -- Authentication context/provider
+  │   ├── src\components\
+  │   │   ├── Auth.js             -- Login/Register/Verify screens
+  │   │   ├── Profile.js          -- User profile panel
+  │   │   ├── FileUpload.js       -- File upload component
+  │   │   ├── Display.js          -- File display/list component
+  │   │   └── Modal.js            -- Share access modal
+  │   └── src\artifacts\          -- Compiled contract ABI (auto-generated)
+  └── HOW_TO_RUN.txt              -- This file
+
+================================================================================
